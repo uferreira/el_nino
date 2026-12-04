@@ -1,7 +1,7 @@
 # Refresh all ENSO data (SST and sea level) from this PC and push the result.
 #
 # UHSLC drops connections from GitHub runner IPs, so the full update runs here
-# (Windows Task Scheduler); CI on the 5th refreshes SST only, as a backup.
+# (Windows Task Scheduler); CI every 5 days refreshes SST only, as a backup.
 #
 #   powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\update_local.ps1
 #
