@@ -12,6 +12,12 @@ on:
 permissions:
   contents: write
 
+# A manual run started while the scheduled one is going waits for it instead
+# of racing it to main.
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -52,12 +58,28 @@ jobs:
           git add -f data/output/freshness.json
           if git diff --cached --quiet; then
             echo "No changes — site data is already up to date."
-          else
-            # Latest SST month actually published, not the calendar month.
-            MONTH=$(python -c "import json; s=json.load(open('data/output/freshness.json')); print(max(e['as_of'] for e in s['sst'].values() if e.get('as_of')))")
-            git commit -m "data: update SST through ${MONTH} [auto]"
-            git push
+            exit 0
           fi
+          # Latest SST month actually published, not the calendar month.
+          MONTH=$(python -c "import json; s=json.load(open('data/output/freshness.json')); print(max(e['as_of'] for e in s['sst'].values() if e.get('as_of')))")
+          git commit -m "data: update SST through ${MONTH} [auto]"
+          # main can move while the update runs (a code push, or the local
+          # update script), and a plain push is then rejected. Replay this
+          # commit on top of the latest main and push, retrying if main moves
+          # again in between.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort
+              echo "::error::main changed the same data files during this run (probably a local update), so nothing was pushed. Start a new run with 'Run workflow'; 'Re-run' replays the old commit and always fails."
+              exit 1
+            fi
+            git push origin HEAD:main && exit 0
+            echo "Push rejected (attempt ${attempt}); main moved again, retrying."
+            sleep $((attempt * 10))
+          done
+          echo "::error::push to main was rejected 3 times."
+          exit 1
 
       - name: Fail if any dataset could not be refreshed
         # The pages and freshness.json are committed above either way (a failed
