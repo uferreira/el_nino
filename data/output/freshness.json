@@ -2,29 +2,29 @@
   "sst": {
     "nino12": {
       "as_of": "2026-11",
-      "last_attempt": "2026-12-04T14:30:01+00:00",
-      "last_success": "2026-12-04",
+      "last_attempt": "2026-12-06T15:16:09+00:00",
+      "last_success": "2026-12-06",
       "name": "NINO1+2",
       "ok": true
     },
     "nino3": {
       "as_of": "2026-11",
-      "last_attempt": "2026-12-04T14:30:01+00:00",
-      "last_success": "2026-12-04",
+      "last_attempt": "2026-12-06T15:16:09+00:00",
+      "last_success": "2026-12-06",
       "name": "NINO3",
       "ok": true
     },
     "nino34": {
       "as_of": "2026-11",
-      "last_attempt": "2026-12-04T14:30:01+00:00",
-      "last_success": "2026-12-04",
+      "last_attempt": "2026-12-06T15:16:09+00:00",
+      "last_success": "2026-12-06",
       "name": "NINO3.4",
       "ok": true
     },
     "nino4": {
       "as_of": "2026-11",
-      "last_attempt": "2026-12-04T14:30:01+00:00",
-      "last_success": "2026-12-04",
+      "last_attempt": "2026-12-06T15:16:09+00:00",
+      "last_success": "2026-12-06",
       "name": "NINO4",
       "ok": true
     }
